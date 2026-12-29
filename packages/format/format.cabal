@@ -5,7 +5,10 @@ synopsis: Opens programs and the data inside them
 build-type: Simple
 
 library
-  exposed-modules: Durian.Format
+  exposed-modules:
+    Durian.Bytes
+    Durian.Format
+
   hs-source-dirs: src
   build-depends:
     base,
