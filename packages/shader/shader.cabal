@@ -1,0 +1,15 @@
+cabal-version: 3.0
+name: shader
+version: 0.1.0.0
+synopsis: Turns a program's shaders into ones the Mac can run
+build-type: Simple
+
+library
+  exposed-modules: Durian.Shader
+  hs-source-dirs: src
+  build-depends:
+    base,
+    bytestring,
+
+  default-language: GHC2021
+  ghc-options: -Wall

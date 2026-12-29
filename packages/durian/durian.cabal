@@ -1,0 +1,27 @@
+cabal-version: 3.0
+name: durian
+version: 0.1.0.0
+synopsis: A fast homebrew emulator for Apple Silicon Macs
+build-type: Custom
+extra-source-files: entitlements.plist
+
+custom-setup
+  setup-depends:
+    base,
+    Cabal ^>=3.12,
+    filepath,
+    process,
+
+executable durian
+  main-is: Main.hs
+  hs-source-dirs: app
+  build-depends:
+    base,
+    format,
+    native,
+    shader,
+
+  default-language: GHC2021
+  ghc-options:
+    -Wall
+    -threaded

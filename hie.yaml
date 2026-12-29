@@ -1,0 +1,16 @@
+cradle:
+  multi:
+    - path: .
+      config:
+        cradle:
+          cabal:
+    - path: packages/native/Setup.hs
+      config:
+        cradle:
+          direct:
+            arguments: []
+    - path: packages/durian/Setup.hs
+      config:
+        cradle:
+          direct:
+            arguments: []

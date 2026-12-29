@@ -1,0 +1,15 @@
+cabal-version: 3.0
+name: format
+version: 0.1.0.0
+synopsis: Opens programs and the data inside them
+build-type: Simple
+
+library
+  exposed-modules: Durian.Format
+  hs-source-dirs: src
+  build-depends:
+    base,
+    bytestring,
+
+  default-language: GHC2021
+  ghc-options: -Wall

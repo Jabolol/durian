@@ -1,0 +1,37 @@
+cabal-version: 3.0
+name: native
+version: 0.1.0.0
+synopsis: Runs programs and draws their frames at full speed
+build-type: Custom
+extra-source-files: include/**/*.h
+
+custom-setup
+  setup-depends:
+    base,
+    Cabal ^>=3.12,
+    directory,
+    filepath,
+
+library
+  exposed-modules:
+    Durian.Native.Cpu
+    Durian.Native.Gpu
+
+  hs-source-dirs: src
+  build-depends: base
+  include-dirs: include
+  c-sources:
+    cbits/cpu.c
+    cbits/gpu.m
+
+  cc-options:
+    -Wall
+    -fobjc-arc
+
+  frameworks:
+    Foundation
+    Hypervisor
+    Metal
+
+  default-language: GHC2021
+  ghc-options: -Wall
