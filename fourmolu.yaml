@@ -1,0 +1,8 @@
+indentation: 2
+column-limit: 75
+comma-style: trailing
+import-export-style: trailing
+indent-wheres: true
+record-brace-space: true
+let-style: inline
+respectful: false
