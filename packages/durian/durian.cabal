@@ -17,7 +17,9 @@ executable durian
   hs-source-dirs: app
   build-depends:
     base,
+    bytestring,
     format,
+    mmap,
     native,
     shader,
 
