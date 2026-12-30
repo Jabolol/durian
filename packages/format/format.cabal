@@ -8,6 +8,8 @@ library
   exposed-modules:
     Durian.Bytes
     Durian.Format
+    Durian.Format.Nro
+    Durian.Format.Program
 
   hs-source-dirs: src
   build-depends:
