@@ -26,6 +26,7 @@ library
 
   cc-options:
     -Wall
+    -UNDEBUG
     -fobjc-arc
 
   frameworks:
