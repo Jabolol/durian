@@ -3,36 +3,259 @@ name: native
 version: 0.1.0.0
 synopsis: Runs programs and draws their frames at full speed
 build-type: Custom
-extra-source-files: include/**/*.h
+extra-source-files:
+  cbits/**/*.h
+  include/**/*.h
+  shaders/**/*.metal
 
 custom-setup
   setup-depends:
     base,
-    Cabal ^>=3.12,
+    Cabal ^>=3.14,
     directory,
     filepath,
 
 library
   exposed-modules:
-    Durian.Native.Cpu
-    Durian.Native.Gpu
+    Durian.Native.Audio.Sound
+    Durian.Native.Gpu.Display
+    Durian.Native.Gpu.Driver
+    Durian.Native.Gpu.Shader
+    Durian.Native.Gpu.Video
+    Durian.Native.System.Host
+    Durian.Native.System.Kernel
+    Durian.Native.System.Memory
+    Durian.Native.System.Power
+    Durian.Native.System.Storage
+    Durian.Native.Window
+
+  other-modules:
+    Durian.Native.Gpu.Shader.Request
+    Durian.Native.Gpu.Shader.Script
+    Durian.Native.Gpu.Shader.Texture
 
   hs-source-dirs: src
-  build-depends: base
-  include-dirs: include
+  build-depends:
+    base,
+    bytestring,
+    containers,
+    format,
+    shader,
+    vector,
+
+  include-dirs:
+    cbits
+    include
+
   c-sources:
-    cbits/cpu.c
-    cbits/gpu.m
+    cbits/audio/output/sound/output.c
+    cbits/audio/output/sound/sound.c
+    cbits/audio/output/speaker/device.c
+    cbits/audio/output/speaker/speaker.c
+    cbits/audio/output/speaker/stream.c
+    cbits/audio/render/effect/biquad.c
+    cbits/audio/render/effect/dynamics/compressor.c
+    cbits/audio/render/effect/dynamics/limiter.c
+    cbits/audio/render/effect/echo/delay.c
+    cbits/audio/render/effect/echo/field.c
+    cbits/audio/render/effect/echo/network.c
+    cbits/audio/render/effect/echo/reverb.c
+    cbits/audio/render/effect/line.c
+    cbits/audio/render/effect/render.c
+    cbits/audio/render/effect/ring.c
+    cbits/audio/render/mix/order.c
+    cbits/audio/render/mix/render.c
+    cbits/audio/render/parameters.c
+    cbits/audio/render/performance.c
+    cbits/audio/render/renderer.c
+    cbits/audio/render/sink.c
+    cbits/audio/render/update/effect.c
+    cbits/audio/render/update/mix.c
+    cbits/audio/render/update/pool.c
+    cbits/audio/render/update/run.c
+    cbits/audio/render/update/sink.c
+    cbits/audio/render/update/splitter.c
+    cbits/audio/render/update/stream.c
+    cbits/audio/render/update/voice.c
+    cbits/audio/render/voice/output.c
+    cbits/audio/render/voice/render.c
+    cbits/audio/render/voice/source.c
+    cbits/audio/signal/adpcm.c
+    cbits/audio/signal/biquad.c
+    cbits/audio/signal/mixer.c
+    cbits/audio/signal/resampler.c
+    cbits/gpu/command/engine.c
+    cbits/gpu/command/macro/macro.c
+    cbits/gpu/command/macro/run.c
+    cbits/gpu/command/queue/entry.c
+    cbits/gpu/command/queue/host.c
+    cbits/gpu/command/queue/push.c
+    cbits/gpu/command/queue/thread.c
+    cbits/gpu/command/semaphore.c
+    cbits/gpu/command/syncpoint.c
+    cbits/gpu/draw/condition/condition.m
+    cbits/gpu/draw/condition/report.m
+    cbits/gpu/draw/input/constant.m
+    cbits/gpu/draw/input/index.m
+    cbits/gpu/draw/input/vertex.m
+    cbits/gpu/draw/method/group.c
+    cbits/gpu/draw/method/pending.c
+    cbits/gpu/draw/method/write.m
+    cbits/gpu/draw/run.m
+    cbits/gpu/draw/shader/choose.m
+    cbits/gpu/draw/shader/stage.m
+    cbits/gpu/draw/state/depth.m
+    cbits/gpu/draw/state/view.m
+    cbits/gpu/memory/address.c
+    cbits/gpu/memory/transfer/copy.c
+    cbits/gpu/memory/transfer/run.m
+    cbits/gpu/memory/transfer/upload.m
+    cbits/gpu/metal/batch.m
+    cbits/gpu/metal/compiler.m
+    cbits/gpu/metal/compute.m
+    cbits/gpu/metal/memory/ram.m
+    cbits/gpu/metal/memory/resource.m
+    cbits/gpu/metal/memory/upload.m
+    cbits/gpu/metal/metal.m
+    cbits/gpu/pass/clear/draw.m
+    cbits/gpu/pass/clear/run.m
+    cbits/gpu/pass/open.m
+    cbits/gpu/pass/prepare.m
+    cbits/gpu/pass/target.m
+    cbits/gpu/present/frame.m
+    cbits/gpu/present/painter.m
+    cbits/gpu/present/pool.m
+    cbits/gpu/present/projector.m
+    cbits/gpu/present/screen.m
+    cbits/gpu/present/shot.m
+    cbits/gpu/shader/finder.c
+    cbits/gpu/shader/half.m
+    cbits/gpu/shader/pipeline/blend.m
+    cbits/gpu/shader/pipeline/pipeline.m
+    cbits/gpu/shader/pipeline/vertex.m
+    cbits/gpu/shader/program/module.m
+    cbits/gpu/shader/program/program.m
+    cbits/gpu/shader/script.m
+    cbits/gpu/shader/translate.m
+    cbits/gpu/stream/encode/draw.m
+    cbits/gpu/stream/encode/packet.m
+    cbits/gpu/stream/encode/pass.m
+    cbits/gpu/stream/stream.m
+    cbits/gpu/texture/binding/bind.m
+    cbits/gpu/texture/binding/describe.m
+    cbits/gpu/texture/binding/header.m
+    cbits/gpu/texture/binding/sampler.m
+    cbits/gpu/texture/binding/view.m
+    cbits/gpu/texture/cache/buckets.m
+    cbits/gpu/texture/cache/cache.m
+    cbits/gpu/texture/cache/find.m
+    cbits/gpu/texture/cache/sync.m
+    cbits/gpu/texture/cache/version.m
+    cbits/gpu/texture/cache/view.m
+    cbits/gpu/texture/format/attribute.m
+    cbits/gpu/texture/format/color.m
+    cbits/gpu/texture/format/texture.m
+    cbits/gpu/texture/image.m
+    cbits/gpu/texture/transfer/stage.m
+    cbits/gpu/texture/transfer/transfer.m
+    cbits/gpu/texture/twod.m
+    cbits/gpu/tween/frame/blend.m
+    cbits/gpu/tween/frame/chunk.m
+    cbits/gpu/tween/frame/copy.m
+    cbits/gpu/tween/frame/family.m
+    cbits/gpu/tween/frame/frame.m
+    cbits/gpu/tween/packet/draw.m
+    cbits/gpu/tween/packet/packet.m
+    cbits/gpu/tween/tween.m
+    cbits/gpu/tween/twin/grave.m
+    cbits/gpu/tween/twin/sight.m
+    cbits/gpu/tween/twin/twin.m
+    cbits/host/host.c
+    cbits/host/storage.c
+    cbits/kernel/call/dispatch.c
+    cbits/kernel/call/object.c
+    cbits/kernel/call/process.c
+    cbits/kernel/call/thread.c
+    cbits/kernel/clock.c
+    cbits/kernel/core/core.c
+    cbits/kernel/kernel.c
+    cbits/kernel/object/object.c
+    cbits/kernel/schedule/schedule.c
+    cbits/kernel/schedule/thread.c
+    cbits/kernel/timer.c
+    cbits/kernel/wait/address.c
+    cbits/kernel/wait/lock.c
+    cbits/kernel/wait/object.c
+    cbits/memory/map.c
+    cbits/memory/space.c
+    cbits/memory/watch.c
+    cbits/video/channel/command.c
+    cbits/video/channel/queue.c
+    cbits/video/decoder/decoder.c
+    cbits/video/decoder/session.m
+    cbits/video/h264/sets.c
+    cbits/video/surface/converter.c
+    cbits/video/surface/tile.c
+    cbits/window/album.m
+    cbits/window/display/display.c
+    cbits/window/display/pace.c
+    cbits/window/input/reading.m
+    cbits/window/input/shared.c
+    cbits/window/meter/compiler.c
+    cbits/window/meter/energy.c
+    cbits/window/meter/graphics.c
+    cbits/window/meter/meter.c
+    cbits/window/pause/pause.m
+    cbits/window/power.m
+    cbits/window/view.m
+    cbits/window/window.m
+
+  asm-sources:
+    cbits/gpu/metal/shaders.S
+    cbits/kernel/core/vectors.S
 
   cc-options:
     -Wall
+    -Wextra
+    -O3
+    -mcpu=apple-m4
     -UNDEBUG
     -fobjc-arc
+    -flto=thin
+
+  ld-options: -flto=thin
+
+  extra-libraries: IOReport
 
   frameworks:
+    AppKit
+    AudioToolbox
+    CoreAudio
+    CoreFoundation
+    CoreMedia
+    CoreVideo
     Foundation
+    GameController
     Hypervisor
+    IOKit
+    ImageIO
     Metal
+    QuartzCore
+    VideoToolbox
 
-  default-language: GHC2021
-  ghc-options: -Wall
+  default-language: GHC2024
+  default-extensions:
+    BlockArguments
+    NamedFieldPuns
+    RecordWildCards
+
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-uni-patterns
+    -Wincomplete-record-updates
+    -Wredundant-constraints
+    -Wunused-packages
+    -Wpartial-fields
+    -O2
