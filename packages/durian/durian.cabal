@@ -1,14 +1,18 @@
-cabal-version: 3.0
+cabal-version: 3.12
 name: durian
 version: 0.1.0.0
-synopsis: A fast homebrew emulator for Apple Silicon Macs
+synopsis: A fast Nintendo Switch emulator for Apple Silicon Macs
 build-type: Custom
-extra-source-files: entitlements.plist
+extra-source-files:
+  ../../app/Package.swift
+  ../../app/Sources/**/*.swift
+  entitlements.plist
 
 custom-setup
   setup-depends:
     base,
-    Cabal ^>=3.12,
+    Cabal ^>=3.14,
+    directory,
     filepath,
     process,
 
@@ -18,17 +22,107 @@ executable durian
     app
     src
 
-  other-modules: Durian.Kernel.Memory
+  other-modules:
+    Durian.App.About
+    Durian.App.Load
+    Durian.App.Options
+    Durian.App.Played
+    Durian.App.Run
+    Durian.App.Settings.Config
+    Durian.App.Settings.Keyboard
+    Durian.App.Settings.Live
+    Durian.App.Shaders
+    Durian.Common
+    Durian.Emulator
+    Durian.Ipc.Message
+    Durian.Ipc.Service
+    Durian.Ipc.Session
+    Durian.Kernel.Call
+    Durian.Kernel.Handler
+    Durian.Kernel.Memory
+    Durian.Kernel.Pool
+    Durian.Service
+    Durian.Service.Avatar.Archive
+    Durian.Service.Avatar.Face
+    Durian.Service.Avatar.Face.Record
+    Durian.Service.Avatar.Model.Paint
+    Durian.Service.Avatar.Model.Resource
+    Durian.Service.Avatar.Model.Ring
+    Durian.Service.Avatar.Model.Solid
+    Durian.Service.Avatar.Part.Feature
+    Durian.Service.Avatar.Part.Hair
+    Durian.Service.Avatar.Part.Hair.Bobbed
+    Durian.Service.Avatar.Part.Hair.Cropped
+    Durian.Service.Avatar.Part.Hair.Flowing
+    Durian.Service.Avatar.Part.Hair.Fringed
+    Durian.Service.Avatar.Part.Hair.Style
+    Durian.Service.Avatar.Part.Hair.Swept
+    Durian.Service.Avatar.Part.Hair.Waved
+    Durian.Service.Avatar.Part.Head
+    Durian.Service.Common
+    Durian.Service.Constant
+    Durian.Service.Graphics.Display
+    Durian.Service.Graphics.Driver
+    Durian.Service.Graphics.Driver.Device
+    Durian.Service.Graphics.Driver.Gpu
+    Durian.Service.Graphics.Driver.Memory
+    Durian.Service.Graphics.Driver.Space
+    Durian.Service.Graphics.Driver.Sync
+    Durian.Service.Graphics.Driver.Video
+    Durian.Service.Graphics.Font
+    Durian.Service.Input
+    Durian.Service.Pack
+    Durian.Service.Sound
+    Durian.Service.Storage.FileSystem
+    Durian.Service.Storage.Folder
+    Durian.Service.System.Account
+    Durian.Service.System.Applet
+    Durian.Service.System.Clock
+    Durian.Service.System.Settings
+    PackageInfo_durian
+
+  autogen-modules: PackageInfo_durian
+
   build-depends:
     base,
+    base64-bytestring,
     bytestring,
     containers,
+    directory,
+    filepath,
     format,
     mmap,
     native,
+    optparse-applicative,
     shader,
+    text,
+    time,
+    toml-parser,
+    transformers,
+    unix,
+    zlib,
 
-  default-language: GHC2021
+  default-language: GHC2024
+  default-extensions:
+    BlockArguments
+    DuplicateRecordFields
+    MultiWayIf
+    NamedFieldPuns
+    OrPatterns
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+    TypeFamilies
+
   ghc-options:
     -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-uni-patterns
+    -Wincomplete-record-updates
+    -Wredundant-constraints
+    -Wunused-packages
+    -Wpartial-fields
+    -O2
     -threaded
+    "-with-rtsopts=-A16m -N6 -qg"

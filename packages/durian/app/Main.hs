@@ -1,34 +1,21 @@
 module Main (main) where
 
-import Data.ByteString qualified as BS
-import Durian.Bytes (describeError)
-import Durian.Format.Nro (parseNro)
-import Durian.Format.Program (Program (..), Segment (..))
-import System.Environment (getArgs)
+import Durian.App.About (aboutLoaded, describe)
+import Durian.App.Load (openLoaded)
+import Durian.App.Options (Options (..), readOptions)
+import Durian.App.Run (run)
 import System.Exit (die)
+import System.IO (hSetEncoding, stdout, utf8)
+import System.IO.Error (catchIOError)
 import System.IO.MMap (mmapFileByteString)
-import Text.Printf (printf)
-
-printSegment :: Segment -> IO ()
-printSegment segment =
-  printf
-    "offset 0x%x, size 0x%x, %s\n"
-    (offset segment)
-    (BS.length (contents segment))
-    (show (permission segment))
-
-printProgram :: Program -> IO ()
-printProgram program = do
-  mapM_ printSegment (segments program)
-  printf "bss size 0x%x\n" (bssSize program)
 
 main :: IO ()
 main = do
-  args <- getArgs
-  case args of
-    [path] -> do
-      bytes <- mmapFileByteString path Nothing
-      case parseNro bytes of
-        Left err -> die (describeError err)
-        Right (program, _) -> printProgram program
-    _ -> die "usage: durian <file>"
+  options <- readOptions
+  file <-
+    mmapFileByteString options.image Nothing `catchIOError` (die . show)
+  loaded <- either die pure (openLoaded file)
+  let about = aboutLoaded options.image loaded
+  if options.describes
+    then hSetEncoding stdout utf8 >> putStr (describe about)
+    else run options about loaded
