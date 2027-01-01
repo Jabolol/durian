@@ -6,15 +6,41 @@ build-type: Simple
 
 library
   exposed-modules:
-    Durian.Bytes
-    Durian.Format
-    Durian.Format.Nro
+    Durian.Format.Control
+    Durian.Format.Image
+    Durian.Format.Parser
     Durian.Format.Program
+    Durian.Format.RomFs
+
+  other-modules:
+    Durian.Format.Image.Content
+    Durian.Format.Image.Title
 
   hs-source-dirs: src
   build-depends:
     base,
     bytestring,
+    containers,
+    mtl,
+    vector,
 
-  default-language: GHC2021
-  ghc-options: -Wall
+  extra-libraries: compression
+  default-language: GHC2024
+  default-extensions:
+    BlockArguments
+    DuplicateRecordFields
+    OrPatterns
+    OverloadedRecordDot
+    OverloadedStrings
+    RecordWildCards
+
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-uni-patterns
+    -Wincomplete-record-updates
+    -Wredundant-constraints
+    -Wunused-packages
+    -Wpartial-fields
+    -O2
