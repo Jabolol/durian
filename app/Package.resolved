@@ -1,0 +1,15 @@
+{
+  "originHash" : "9e0f26e7acea71b3621701e84cb0bec8a0aba4e7fcab652f7a4ad8f1823a349a",
+  "pins" : [
+    {
+      "identity" : "swift-toml",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mattt/swift-toml",
+      "state" : {
+        "revision" : "106f2af6c9a1d045c3109afdcbda7a860e8697a1",
+        "version" : "2.3.1"
+      }
+    }
+  ],
+  "version" : 3
+}
