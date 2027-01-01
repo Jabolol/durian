@@ -1,4 +1,4 @@
-cabal-version: 3.0
+cabal-version: 3.12
 name: shader
 version: 0.1.0.0
 synopsis: Turns a program's shaders into ones the Mac can run
@@ -6,10 +6,130 @@ build-type: Simple
 
 library
   exposed-modules: Durian.Shader
+  other-modules:
+    Durian.Shader.Air.Bitstream
+    Durian.Shader.Air.Code
+    Durian.Shader.Air.Code.Index
+    Durian.Shader.Air.Code.Syntax
+    Durian.Shader.Air.Code.Tables
+    Durian.Shader.Air.Container
+    Durian.Shader.Air.Instruct.Arithmetic
+    Durian.Shader.Air.Instruct.Branch
+    Durian.Shader.Air.Instruct.Memory
+    Durian.Shader.Air.Instruct.Term
+    Durian.Shader.Air.Module
+    Durian.Shader.Air.Module.Entry
+    Durian.Shader.Air.Module.Table
+    Durian.Shader.Borrow
+    Durian.Shader.Emit
+    Durian.Shader.Emit.Memory
+    Durian.Shader.Emit.Node
+    Durian.Shader.Emit.Operation
+    Durian.Shader.Emit.Operation.Double
+    Durian.Shader.Emit.Operation.Lane
+    Durian.Shader.Emit.Surface
+    Durian.Shader.Emit.Texture
+    Durian.Shader.Emit.Texture.Image
+    Durian.Shader.Emit.Texture.Request
+    Durian.Shader.Emit.Value
+    Durian.Shader.Environment
+    Durian.Shader.Graph
+    Durian.Shader.Graph.Build
+    Durian.Shader.Graph.Build.Tables
+    Durian.Shader.Graph.Fold
+    Durian.Shader.Graph.Fold.Evaluate
+    Durian.Shader.Graph.Fold.Product
+    Durian.Shader.Graph.Optimize
+    Durian.Shader.Graph.Typing
+    Durian.Shader.Guest.Decode
+    Durian.Shader.Guest.Decode.Encoding
+    Durian.Shader.Guest.Decode.Opcode
+    Durian.Shader.Guest.Flow
+    Durian.Shader.Guest.Flow.Block
+    Durian.Shader.Guest.Flow.Scan
+    Durian.Shader.Guest.Header
+    Durian.Shader.Ir
+    Durian.Shader.Ir.Op
+    Durian.Shader.Ir.Operands
+    Durian.Shader.Ir.Signature
+    Durian.Shader.Ir.Type
+    Durian.Shader.Lower
+    Durian.Shader.Lower.Attribute
+    Durian.Shader.Lower.Common
+    Durian.Shader.Lower.Common.Instruction
+    Durian.Shader.Lower.Common.Result
+    Durian.Shader.Lower.Common.Term
+    Durian.Shader.Lower.Common.Variable
+    Durian.Shader.Lower.Control
+    Durian.Shader.Lower.Float.Arithmetic
+    Durian.Shader.Lower.Float.Convert
+    Durian.Shader.Lower.Float.Half
+    Durian.Shader.Lower.Integer.Add
+    Durian.Shader.Lower.Integer.Bits
+    Durian.Shader.Lower.Integer.Logic
+    Durian.Shader.Lower.Integer.Multiply
+    Durian.Shader.Lower.Memory
+    Durian.Shader.Lower.Texture.Compact
+    Durian.Shader.Lower.Texture.Image
+    Durian.Shader.Lower.Texture.Lookup
+    Durian.Shader.Lower.Texture.Sample
+    Durian.Shader.Lower.Video.Instruction
+    Durian.Shader.Lower.Video.Operand
+    Durian.Shader.Script
+    Durian.Shader.Script.Action
+    Durian.Shader.Script.Operand
+    Durian.Shader.Script.Picture
+    Durian.Shader.Script.Register
+    Durian.Shader.Stage
+    Durian.Shader.Stage.Assemble
+    Durian.Shader.Stage.Assemble.Layout
+    Durian.Shader.Stage.Assemble.Parameter
+    Durian.Shader.Stage.Assemble.Support
+    Durian.Shader.Stage.Common
+    Durian.Shader.Stage.Fragment
+    Durian.Shader.Stage.Fragment.Input
+    Durian.Shader.Stage.Fragment.Output
+    Durian.Shader.Stage.Program
+    Durian.Shader.Stage.Raster
+    Durian.Shader.Stage.Vertex
+    Durian.Shader.Stage.Vertex.Attribute
+    Durian.Shader.Translation
+    Prelude
+
   hs-source-dirs: src
   build-depends:
+    array,
     base,
     bytestring,
+    containers,
+    linear-base,
+    pure-borrow,
+    transformers,
+    vector,
 
-  default-language: GHC2021
-  ghc-options: -Wall
+  default-language: GHC2024
+  default-extensions:
+    BlockArguments
+    ImplicitParams
+    NamedDefaults
+    NamedFieldPuns
+    OrPatterns
+    OverloadedRecordDot
+    OverloadedStrings
+    PatternSynonyms
+    RecordWildCards
+    TupleSections
+
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-uni-patterns
+    -Wincomplete-record-updates
+    -Wredundant-constraints
+    -Wunused-packages
+    -Wpartial-fields
+    -Wno-type-defaults
+    -O2
+    -fexpose-all-unfoldings
+    -fspecialise-aggressively
