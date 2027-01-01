@@ -1,3 +1,4 @@
 -Wall
 -fobjc-arc
 -Ipackages/native/include
+-Ipackages/native/cbits

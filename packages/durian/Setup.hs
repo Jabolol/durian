@@ -1,23 +1,62 @@
 module Main (main) where
 
+import Distribution.PackageDescription
+  ( BuildInfo (ldOptions),
+    emptyBuildInfo,
+    mkUnqualComponentName,
+  )
 import Distribution.Simple
-  ( Args,
+  ( UserHooks (..),
     defaultMainWithHooks,
-    postBuild,
     simpleUserHooks,
   )
-import Distribution.Simple.Setup (BuildFlags (buildDistPref), fromFlag)
-import Distribution.Types.LocalBuildInfo (LocalBuildInfo)
-import Distribution.Types.PackageDescription (PackageDescription)
-import System.FilePath ((</>))
-import System.Process (callProcess)
+import Distribution.Simple.Setup (buildDistPref, fromFlag)
+import Distribution.Utils.Path (getSymbolicPath)
+import System.Directory (makeAbsolute, removePathForcibly)
+import System.FilePath (takeDirectory, (</>))
+import System.Process (callProcess, readProcess)
 
 main :: IO ()
-main = defaultMainWithHooks simpleUserHooks {postBuild = signExecutable}
+main =
+  defaultMainWithHooks
+    simpleUserHooks
+      { preBuild = \_ flags -> do
+          removePathForcibly (output flags)
+          options <- buildMenu
+          pure
+            ( Nothing,
+              [ ( mkUnqualComponentName "durian",
+                  emptyBuildInfo {ldOptions = options}
+                )
+              ]
+            ),
+        postBuild = \_ flags _ _ -> sign (output flags)
+      }
+  where
+    output flags =
+      getSymbolicPath (fromFlag (buildDistPref flags))
+        </> "build/durian/durian"
 
-signExecutable ::
-  Args -> BuildFlags -> PackageDescription -> LocalBuildInfo -> IO ()
-signExecutable _ flags _ _ =
+buildMenu :: IO [String]
+buildMenu = do
+  callProcess "swift" (build <> ["--product", "Menu"])
+  folder <- line <$> readProcess "swift" (build <> ["--show-bin-path"]) ""
+  library <- makeAbsolute (folder </> "libMenu.a")
+  kit <- line <$> readProcess "xcrun" ["--show-sdk-path"] ""
+  compiler <- line <$> readProcess "xcrun" ["--find", "swiftc"] ""
+  let tools = takeDirectory (takeDirectory compiler)
+  pure
+    [ library,
+      "-L" <> kit </> "usr/lib/swift",
+      "-L" <> tools </> "lib/swift/macosx",
+      "-lc++"
+    ]
+  where
+    build = ["build", "--package-path", "../../app", "-c", "release"]
+    line = concat . take 1 . lines
+
+sign :: FilePath -> IO ()
+sign executable =
   callProcess
     "codesign"
     [ "--force",
@@ -27,5 +66,3 @@ signExecutable _ flags _ _ =
       "entitlements.plist",
       executable
     ]
-  where
-    executable = fromFlag (buildDistPref flags) </> "build" </> "durian" </> "durian"

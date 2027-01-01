@@ -1,49 +1,43 @@
 module Main (main) where
 
 import Control.Monad (filterM)
+import Data.Foldable (traverse_)
 import Distribution.Simple
   ( defaultMainWithHooks,
     preBuild,
-    preRepl,
     simpleUserHooks,
   )
-import Distribution.Simple.Setup
-  ( BuildFlags (buildDistPref),
-    ReplFlags (replDistPref),
-    fromFlag,
-  )
+import Distribution.Simple.Setup (buildDistPref, fromFlag)
 import Distribution.Simple.Utils (getDirectoryContentsRecursive)
+import Distribution.Utils.Path (getSymbolicPath)
 import System.Directory
-  ( doesDirectoryExist,
+  ( createDirectoryIfMissing,
     getModificationTime,
     removeFile,
   )
-import System.FilePath ((</>))
+import System.FilePath (takeExtension, (</>))
 
 main :: IO ()
 main =
   defaultMainWithHooks
     simpleUserHooks
-      { preBuild = \args flags -> do
-          removeStaleObjects (fromFlag (buildDistPref flags))
-          preBuild simpleUserHooks args flags,
-        preRepl = \args flags -> do
-          removeStaleObjects (fromFlag (replDistPref flags))
-          preRepl simpleUserHooks args flags
+      { preBuild = \arguments flags -> do
+          removeStale (getSymbolicPath (fromFlag (buildDistPref flags)))
+          preBuild simpleUserHooks arguments flags
       }
 
-removeStaleObjects :: FilePath -> IO ()
-removeStaleObjects distPref = do
-  headers <- filesIn "include"
-  newestInput <-
-    maximum <$> traverse getModificationTime ("native.cabal" : headers)
-  objects <- filesIn (distPref </> "build" </> "cbits")
-  stale <- filterM (fmap (< newestInput) . getModificationTime) objects
-  mapM_ removeFile stale
+removeStale :: FilePath -> IO ()
+removeStale output = do
+  sources <- foldMap filesIn ["include", "shaders", "cbits"]
+  let included =
+        filter ((`elem` [".h", ".metal"]) . takeExtension) sources
+  newest <-
+    maximum <$> traverse getModificationTime ("native.cabal" : included)
+  objects <- foldMap (filesIn . (output </>)) ["build/cbits", "build/Durian"]
+  filterM (fmap (< newest) . getModificationTime) objects
+    >>= traverse_ removeFile
 
 filesIn :: FilePath -> IO [FilePath]
-filesIn directory = do
-  exists <- doesDirectoryExist directory
-  if exists
-    then map (directory </>) <$> getDirectoryContentsRecursive directory
-    else pure []
+filesIn folder = do
+  createDirectoryIfMissing True folder
+  map (folder </>) <$> getDirectoryContentsRecursive folder

@@ -16,5 +16,6 @@ AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
 AllowShortCaseLabelsOnASingleLine: true
+ForEachMacros: [TAILQ_FOREACH]
 IncludeBlocks: Preserve
 InsertBraces: true
